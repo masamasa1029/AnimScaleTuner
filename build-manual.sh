@@ -17,8 +17,8 @@
 
 set -eu
 
-version_name="1.0.1"
-version_code="2"
+version_name="1.1.0"
+version_code="3"
 min_sdk_version="28"
 target_sdk_version="35"
 
@@ -51,9 +51,15 @@ sed 's|<manifest |<manifest package="jp.masamasa1029.animscaletuner" |' \
     "$project_dir/app/src/main/AndroidManifest.xml" \
     > "$work_dir/AndroidManifest.xml"
 
+mkdir -p "$work_dir/res-compiled"
+"$build_tools_dir/aapt2" compile \
+    --dir "$project_dir/app/src/main/res" \
+    -o "$work_dir/res-compiled"
+
 "$build_tools_dir/aapt2" link \
     -o "$work_dir/unsigned.apk" \
     -I "$android_jar" \
+    "$work_dir"/res-compiled/*.flat \
     --manifest "$work_dir/AndroidManifest.xml" \
     --min-sdk-version "$min_sdk_version" \
     --target-sdk-version "$target_sdk_version" \
