@@ -94,9 +94,16 @@ public class MainActivity extends Activity {
         });
         rootLayout.addView(applyAllButton);
 
+        LinearLayout.LayoutParams buttonSpacing = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        buttonSpacing.topMargin = paddingPixels / 2;
+        applyAllButton.setLayoutParams(buttonSpacing);
+
         Button reloadButton = new Button(this);
         reloadButton.setText("再読み込み");
         reloadButton.setOnClickListener(view -> loadCurrentScales());
+        reloadButton.setLayoutParams(buttonSpacing);
         rootLayout.addView(reloadButton);
 
         setContentView(rootLayout);

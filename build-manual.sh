@@ -17,8 +17,8 @@
 
 set -eu
 
-version_name="1.3.1"
-version_code="8"
+version_name="1.3.2"
+version_code="9"
 min_sdk_version="28"
 target_sdk_version="35"
 
