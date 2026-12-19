@@ -168,7 +168,7 @@ public class MainActivity extends Activity {
     /** 現在のリフレッシュレートを読み、スライダーへ反映する。 */
     private void loadCurrentRefreshRates() {
         for (int index = 0; index < REFRESH_SETTINGS.length; index++) {
-            float currentRate = Settings.System.getFloat(
+            float currentRate = Settings.Secure.getFloat(
                     getContentResolver(), REFRESH_SETTINGS[index][0], 60.0f);
             int progress = Math.round(currentRate);
             refreshSliders[index].setProgress(
@@ -188,9 +188,9 @@ public class MainActivity extends Activity {
     private void applyRefreshRate(int settingIndex) {
         float rate = refreshSliders[settingIndex].getProgress();
         try {
-            Settings.System.putFloat(
+            Settings.Secure.putFloat(
                     getContentResolver(), REFRESH_SETTINGS[settingIndex][0], rate);
-        } catch (SecurityException exception) {
+        } catch (SecurityException | IllegalArgumentException exception) {
             Toast.makeText(this,
                     "設定の書き込み権限が未付与だよ。adbで付与してね",
                     Toast.LENGTH_LONG).show();
@@ -203,7 +203,7 @@ public class MainActivity extends Activity {
         try {
             Settings.Global.putFloat(
                     getContentResolver(), SCALE_SETTINGS[settingIndex][0], scale);
-        } catch (SecurityException exception) {
+        } catch (SecurityException | IllegalArgumentException exception) {
             Toast.makeText(this,
                     "WRITE_SECURE_SETTINGS権限が未付与だよ。adbで付与してね",
                     Toast.LENGTH_LONG).show();
