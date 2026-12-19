@@ -94,8 +94,22 @@ public class MainActivity extends Activity {
         });
         rootLayout.addView(applyAllButton);
 
+        Button reloadButton = new Button(this);
+        reloadButton.setText("再読み込み");
+        reloadButton.setOnClickListener(view -> loadCurrentScales());
+        rootLayout.addView(reloadButton);
+
         setContentView(rootLayout);
         loadCurrentScales();
+    }
+
+    /** 画面へ戻るたびに現在値を読み直す。 */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (scaleSliders[0] != null) {
+            loadCurrentScales();
+        }
     }
 
     /** 現在の設定値を読み、スライダーとラベルへ反映する。 */
