@@ -44,6 +44,9 @@ public class MainActivity extends Activity {
 
         LinearLayout rootLayout = new LinearLayout(this);
         rootLayout.setOrientation(LinearLayout.VERTICAL);
+        // Android 17のedge-to-edge表示で、アクションバーの下へ
+        // 先頭の項目が隠れないようにする。
+        rootLayout.setFitsSystemWindows(true);
         int paddingPixels = (int) (24 * getResources().getDisplayMetrics().density);
         rootLayout.setPadding(paddingPixels, paddingPixels, paddingPixels, paddingPixels);
 
